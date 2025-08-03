@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Products | Cactu Verti-culture</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav>
+        <h1>CACTU</h1>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">Our Products</a></li>
+            <li><a href="signup.html">Sign Up</a></li>
+            <li><a href="signin.html">Sign In</a></li>
+            <li class="cart-icon" onclick="window.location.href='cart.html'">
+                🛒<span id="cart-count">0</span>
+            </li>
+        </ul>
+    </nav>
+
+    <div class="page-content">
+        <div class="products-section">
+            <div class="products-header">
+                <h2>Our Premium Organic Products</h2>
+            </div>
+
+            <div class="filters">
+                <input type="text" id="searchInput" placeholder="Search products..." />
+                <select id="categoryFilter">
+                    <option value="all">All Categories</option>
+                    <option value="fruits">Fruits</option>
+                    <option value="vegetables">Vegetables</option>
+                    <option value="herbs">Herbs</option>
+                    <option value="oil-plants">Oil Plants</option>
+                    <option value="flowers">Flowers</option>
+                    <option value="small-trees">Small Trees</option>
+                </select>
+                <label>Price: <input type="range" id="priceRange" min="0" max="100" value="100" /></label>
+                <span id="priceValue">Max: $100</span>
+            </div>
+
+            <div class="products-container" id="productsContainer">
+
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+
+        window.onload = () => {
+            loadProducts();
+            updateCartCount();
+            initializeFilters();
+        };
+    </script>
+</body>
+
+</html>

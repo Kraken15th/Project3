@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Cart | Cactu Verti-culture</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav>
+        <h1>CACTU</h1>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">Our Products</a></li>
+            <li><a href="signup.html">Sign Up</a></li>
+            <li><a href="signin.html">Sign In</a></li>
+            <li class="cart-icon" onclick="window.location.href='cart.html'">
+                🛒<span id="cart-count">0</span>
+            </li>
+        </ul>
+    </nav>
+
+    <div class="page-content">
+        <div class="cart-container">
+            <h2
+                style="text-align: center; color: var(--primary-green); font-family: 'Playfair Display', serif; margin-bottom: 2rem;">
+                Your Cart</h2>
+            <div id="cartContainer"></div>
+            <div class="cart-total">
+                Total: $<span id="totalPrice">0</span>
+            </div>
+            <button class="checkout-btn" onclick="checkout()">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+
+        function updateCartDisplay() {
+            const cartContainer = document.getElementById("cartContainer");
+            const totalDisplay = document.getElementById("totalPrice");
+            if (!cartContainer || !totalDisplay) return;
+
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+            cartContainer.innerHTML = "";
+            let total = 0;
+
+            if (cart.length === 0) {
+                cartContainer.innerHTML = '<div class="cart-item"><p>Your cart is empty</p></div>';
+                totalDisplay.textContent = "0";
+                return;
+            }
+
+            cart.forEach((item, index) => {
+                total += item.price * item.quantity;
+                const div = document.createElement("div");
+                div.className = "cart-item";
+                div.innerHTML = `
+                    <div>
+                        <strong>${item.name}</strong><br>
+                        <span style="color: var(--text-light);">$${item.price} each</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <input type="number" min="1" value="${item.quantity}" 
+                               onchange="changeQty(${index}, this.value)" 
+                               style="width: 60px; padding: 0.5rem; border: 1px solid #ccc; border-radius: 5px;" />
+                        <span style="font-weight: 600;">$${(item.price * item.quantity).toFixed(2)}</span>
+                        <button onclick="removeItem(${index})" 
+                                style="background: #ff4444; padding: 0.5rem 1rem; border-radius: 5px; color: white; border: none; cursor: pointer;">Remove</button>
+                    </div>
+                `;
+                cartContainer.appendChild(div);
+            });
+
+            totalDisplay.textContent = total.toFixed(2);
+            updateCartCount();
+        }
+
+
+        function changeQty(index, newQty) {
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+            cart[index].quantity = parseInt(newQty);
+            localStorage.setItem("cart", JSON.stringify(cart));
+            updateCartDisplay();
+        }
+
+
+        function removeItem(index) {
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+            cart.splice(index, 1);
+            localStorage.setItem("cart", JSON.stringify(cart));
+            updateCartDisplay();
+        }
+
+
+        function checkout() {
+            const signedIn = localStorage.getItem("signedIn");
+            if (!signedIn) {
+                alert("Please sign in to checkout");
+                window.location.href = "signin.html";
+                return;
+            }
+
+            const cart = JSON.parse(localStorage.getItem("cart")) || [];
+            if (cart.length === 0) {
+                alert("Your cart is empty");
+                return;
+            }
+
+
+            localStorage.removeItem("cart");
+            document.getElementById("cartContainer").innerHTML = `
+                <div class="thank-you-message">
+                    <h2>Thank You!</h2>
+                    <p>Thank you for ordering from CACTU</p>
+                    <p>Your order has been received and will be processed shortly.</p>
+                </div>
+            `;
+            document.getElementById("totalPrice").textContent = "0";
+            updateCartCount();
+        }
+
+
+        window.onload = () => {
+            updateCartDisplay();
+            updateCartCount();
+        };
+    </script>
+</body>
+
+</html>
